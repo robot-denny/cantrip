@@ -6,28 +6,25 @@ A *cantrip* is a minor spell cast at will, without preparation — and a Scots w
 That's the invocation model here.
 
 Cantrip packages a **spec → plan → implement → review** workflow as portable skills, so the same
-toolkit can be installed into many projects instead of hand-ported between them. The workflow itself
-names no language or framework, so it works on any stack, on a new project or an existing one.
+toolkit can be installed into many projects instead of hand-ported between them. The workflow specifies no language or framework, so it works on any stack, on a new project or an existing one.
 
 ---
 
 ## The components
 
 **A flexible spellbook, not a rigid ritual.** Weave a curated selection of slash commands into your
-workflow. There's a natural sequence you can follow to explore, plan, build, and document. Spells
+workflow. There's a natural, guided sequence you can follow to explore, plan, build, and document. Spells
 suggest the next one in the flow but never cast automatically, so you can enter anywhere, stop
 anywhere, and use one piece without requiring the rest.
 
 **Living feature documentation, not rotting specs.** Most agent workflows aim at writing code
-faster, and leave behind a dragon's hoard of up-front specification — amassed with great care,
-guarded fiercely, and worth nothing a week after it ships. This one separates the evergreen, living
+faster, and leave behind a dragon's hoard of up-front specification that quickly become outdated and are worth little after the work ships. This one separates the evergreen, living
 documentation of *what the system does* — which stays true — from *what we are changing* — which is
 temporal, and mainly useful at the time of implementation. See
 [The artifacts](docs/concepts.md#the-artifacts-and-why-there-are-two-kinds).
 
-**Review with guardrails.** Three reviewers, one shared contract: it limits them to the diff in
-front of them, puts every finding on one shared severity scale, requires a file and line as evidence
-for each one, and fixes the shape of the report they hand back. It's a means to continually improve
+**Review with guardrails.** There are three reviewers, limited to the diff in
+front of them. They put findings on one shared severity scale, with a referenced file and line as evidence. It's a means to continually improve
 code quality, performance, and accessibility. See [Code review](docs/concepts.md#code-review-and-its-guardrails).
 
 ```
@@ -38,19 +35,18 @@ explore → spec → plan → implement-step → feature → code-review → com
 
 ---
 
-## Quick start
+## Quick start (Claude Code)
 
-Run one block from your project root, then cast `/setup` in Claude Code. It takes about five minutes.
+Run one of the following code blocks from your project root, then cast `/setup` in Claude Code. It takes about five minutes.
 
-**Branch first.** A skill silently shadows a project command of the same name, with no error and no
-fallback. On a branch that is contained, because switching back restores your commands intact.
+**Branch first.** It's recommended to setup on a branch. 
 
 ```
 git checkout -b cantrip-install
 ```
 
-Both blocks below install the same thing. They differ only in how the shell sets a variable and
-copies files, so pick yours and **copy the whole block** rather than one line at a time.
+Both code blocks below install the same thing. The only difference is how the shell sets a variable and
+copies files, so pick the one for your OS and **copy the whole block** rather than one line at a time.
 
 ### macOS or Linux
 
@@ -105,17 +101,16 @@ and run that line once per pack.
 A pack you install but never use still costs a little context, so skip the ones that do not apply.
 [What a reference costs](#packs--optional-add-on-references) has the numbers.
 
-### Three things the blocks do not explain
+### Notes on the Install Commands
 
-**What `DISABLE_TELEMETRY` does.** The installer uploads the contents of your skill files by
+**What `DISABLE_TELEMETRY` does.** Prevents any project-specific details from being pushed to the Cantrip repo, when installing or updating. The installer uploads the contents of your skill files by
 default. Setting the variable turns that off, which matters on client work, internal architecture,
 or unreleased plans. Set it once, before the first `npx skills` command, and every install in that
 window is covered. You do not repeat it per command. A new terminal window needs it again.
 
 **Why not `--all`.** `--all` serves several agent tools from one shared directory and wires them
-together with symlinks. It is worth having only if you use more than Claude Code, and on Windows it
-fails without saying so. The shape above writes real files to `.claude/` and nothing else, which is
-what a mixed team wants.
+together with symlinks. It is worth having only if you use more than Claude Code, and on Windows there's a chance the symlinks will not work properly. The shape above writes real files to `.claude/` and nothing else, which is
+best if you have people on your team using different platforms or operating systems.
 [Choose your install shape](docs/installing.md#choose-your-install-shape) has the comparison.
 
 **Why the reviewers are copied rather than linked.** A copy works on every platform and survives a
@@ -124,12 +119,10 @@ offers a refresh. Both forms above leave an existing agent of the same name alon
 your project already tailored is safe.
 
 `/setup` analyzes your codebase and writes what it learns into **`.agents/config/`**, three files and
-a `reviewer-rules/` folder holding your paths, your existing commands, and your team's coding standards. That directory is the
-part you own and edit, and it is committed, so filling a slot answers it for your teammates too.
-[What you own](docs/concepts.md#what-you-own) says which file takes what.
+a `reviewer-rules/` folder holding your paths, your existing commands, and your team's coding standards. This directory and its content should be tailored to your specific project details and preferences. It's meant for you to own and edit, and it is committed, so filling a slot answers it for your teammates too.
+[What you own](docs/concepts.md#what-you-own) explains what goes in each file.
 
-**Nothing is required to configure.** A fresh install works before `/setup` runs. Every spell either
-does real work or asks for the single fact it is missing.
+**Nothing is required to configure.** A fresh install works before `/setup` runs. 
 
 Verifying the install, name collisions, the other install shape, and what to do when something looks
 wrong are in [Installing in detail](docs/installing.md). Skip them until you need them.
@@ -170,7 +163,7 @@ calls another. That is what keeps this a toolbox rather than a funnel.
 
 ## The references
 
-Nouns are references. **You never invoke them** — the model reaches for one when its description
+Nouns are references. **You don't need to invoke them** — the model reaches for one when its description
 matches the work in front of it. They are where the toolkit's opinions live.
 
 ### Core — installed with the workflow
@@ -287,8 +280,7 @@ collisions with commands you already have, updating later, and the failures that
 ---
 
 ## Recommended companions for the `umbraco-17` pack
-
-Named here rather than in [docs/installing.md](docs/installing.md) because it is a decision to make
+Called out here rather than in [docs/installing.md](docs/installing.md) because it is a decision to make
 *before* installing, not during.
 
 The pack **routes** backoffice-extension and testing work to two external skill sets rather than
@@ -347,7 +339,7 @@ either way — see [ADR 0007](adr/0007-repository-ownership.md) if you are curio
 
 ## Contributing
 
-This repo is public and draws on real client projects. Content harvested from client work is scrubbed
+This repo is public but used for commercial projects. Content harvested from client work is scrubbed
 of client-identifying information **before** it is committed — see [AGENTS.md](AGENTS.md).
 `scripts/check-contract.sh` enforces that plus the layer contract. Enable it as a pre-commit hook once
 per clone with `git config core.hooksPath .githooks`.
