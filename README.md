@@ -18,7 +18,7 @@ suggest the next one in the flow but never cast automatically, so you can enter 
 anywhere, and use one piece without requiring the rest.
 
 **Living feature documentation, not rotting specs.** Most agent workflows aim at writing code
-faster, and leave behind a dragon's hoard of up-front specification that quickly become outdated and are worth little after the work ships. This one separates the evergreen, living
+faster, and leave behind a dragon's hoard of up-front specification that quickly becomes outdated and is worth little after the work ships. This one separates the evergreen, living
 documentation of *what the system does* — which stays true — from *what we are changing* — which is
 temporal, and mainly useful at the time of implementation. See
 [The artifacts](docs/concepts.md#the-artifacts-and-why-there-are-two-kinds).
@@ -39,7 +39,7 @@ explore → spec → plan → implement-step → feature → code-review → com
 
 Run one of the following code blocks from your project root, then cast `/setup` in Claude Code. It takes about five minutes.
 
-**Branch first.** It's recommended to setup on a branch. 
+**Branch first.** It's recommended to set up on a branch. If your project already has a command with the same name as one of these skills, the skill quietly replaces it, with no warning. On a branch, switching back restores your commands.
 
 ```
 git checkout -b cantrip-install
@@ -103,7 +103,7 @@ A pack you install but never use still costs a little context, so skip the ones 
 
 ### Notes on the Install Commands
 
-**What `DISABLE_TELEMETRY` does.** Prevents any project-specific details from being pushed to the Cantrip repo, when installing or updating. The installer uploads the contents of your skill files by
+**What `DISABLE_TELEMETRY` does.** Keeps your project-specific details private when installing or updating. The `npx skills` installer uploads the contents of your skill files by
 default. Setting the variable turns that off, which matters on client work, internal architecture,
 or unreleased plans. Set it once, before the first `npx skills` command, and every install in that
 window is covered. You do not repeat it per command. A new terminal window needs it again.
