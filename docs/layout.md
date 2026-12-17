@@ -51,10 +51,10 @@ your-project/
 └── skills-lock.json             source + content hash per installed skill
 ```
 
-**Install shape note.** The documented shape, `--skill '*' --agent claude-code`, puts real files in
+**Install option note.** The documented option, `--skill '*' --agent claude-code`, puts real files in
 `.claude/skills/` and creates no `.agents/skills/` at all. `--all` instead builds the canonical
 `.agents/skills/` tree with `.claude/skills/` symlinking into it. See
-[Choose your install shape](installing.md#choose-your-install-shape). **`.agents/config/` is where slots
+[Choose your install option](installing.md#choose-your-install-option). **`.agents/config/` is where slots
 live either way** — it is configuration, not installed content, so nothing overwrites it on update.
 
 **Agent memory** is not shown with a fixed path on purpose: its location is set by

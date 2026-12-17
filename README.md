@@ -34,7 +34,7 @@ explore → spec → plan → implement-step → feature → code-review → com
 ---
 
 ## Quick start (Claude Code)
-The quick start assumes you are using Claude Code, and is the most straightforward way to use Cantrip. If you use a different AI tool, such as Cursor, Codex or Copilot, see [installing.md](docs/installing.md#choose-your-install-shape).
+The quick start assumes you are using Claude Code, and is the most straightforward way to use Cantrip. If you use a different AI tool, such as Cursor, Codex or Copilot, see [installing.md](docs/installing.md#choose-your-install-option).
 
 1. Branch
 2. Run the installer
@@ -291,7 +291,7 @@ reports which are enabled and where from.
 **Not using Claude Code?** The same two skill sets install through the Skills CLI instead, with a
 per-tool `-a` flag. Umbraco documents the commands for Cursor, GitHub Copilot and Windsurf in
 [Backoffice Skills](https://docs.umbraco.com/umbraco-in-ai/agent-skills/backoffice-skills). That flag
-matters there for the same reason the install shape matters here: without it, the skills are
+matters there for the same reason the install option matters here: without it, the skills are
 symlinked into every agent directory the CLI can find.
 
 ---
