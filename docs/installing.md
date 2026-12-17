@@ -1,9 +1,9 @@
 # Installing in detail
 
-[README.md](../README.md#quick-start) has the install itself, for macOS, Linux and Windows. This
-page is everything around it: how to turn telemetry off in your shell, the second install shape and
-when it earns its keep, checking what landed, name collisions with commands you already run,
-updating later, and the handful of failures that give you no signal at all.
+[README.md](../README.md#quick-start-claude-code) has the install itself, for macOS, Linux and Windows. This
+page covers everything in more detail: how to turn telemetry off in your shell, the second install option and
+when to use it, checking what was installed, name collisions with commands you already run,
+updating later, and problems that give no error.
 
 **Companions for the `umbraco-17` pack are named in
 [README.md](../README.md#recommended-companions-for-the-umbraco-17-pack)** rather than here, because
@@ -25,9 +25,8 @@ be publishing its skill files ([ADR 0009](../adr/0009-skills-cli-role-split.md))
 | PowerShell | `$env:DISABLE_TELEMETRY = "1"` | the rest of that PowerShell session |
 | Command Prompt | `set DISABLE_TELEMETRY=1` | the rest of that window |
 
-Run it before your first `npx skills` command and every install in that window is covered. Open a
-new window and you set it again. Nothing reports whether it took, so if you are unsure, set it again
-before installing.
+Run it before your first `npx skills` command. The installer does not confirm the setting, so if you
+are unsure, set it again before installing.
 
 **PowerShell cannot take the variable inline.** `DISABLE_TELEMETRY=1 npx skills add ...` is bash
 syntax. PowerShell reads the whole first word as a command name and the line fails. If you want it
@@ -39,11 +38,11 @@ $env:DISABLE_TELEMETRY = "1"; npx skills add robot-denny/cantrip/skills/core --s
 
 ---
 
-## Choose your install shape
+## Choose your install option
 
 There are two. The README uses the first, and most projects should stay with it.
 
-### The single-agent shape, which the README uses
+### The single-agent option, which the README uses
 
 ```bash
 export DISABLE_TELEMETRY=1
@@ -63,9 +62,10 @@ npx skills add robot-denny/cantrip/skills/core --all
 
 `--all` is shorthand for `--skill '*' --agent '*'`: every skill, to every agent tool it can detect.
 It builds one canonical tree at `.agents/skills/` and symlinks `.claude/skills/` to it, so several
-tools share a single copy. That sharing is the benefit, and symlinks are what it costs.
+tools share a single copy. Sharing one copy is the benefit. The drawback is that it relies on
+symlinks.
 
-It also writes more widely than most people expect. A top-level `agent/` directory gets a copy, and
+It also writes to more places. A top-level `agent/` directory gets a copy, and
 **if your project already has a bare `skills/` directory, the installer writes into that too.**
 Nothing is overwritten, but a project with its own `skills/` folder will find it populated. The safe
 cleanup is `git clean -fd agent skills`, never `rm -rf skills/`, which would take your own tracked
@@ -83,41 +83,34 @@ content with it.
 
 Those counts are core only. Each pack adds its own on top, so a checker run reports a larger number.
 
-### Does it matter which machine you install from?
+### If anyone on your team uses Windows
 
-Not for you. It matters for everyone who clones afterwards.
+**Use the single-agent option, and do not mix the two options in one repository.**
 
 The install is committed, so your teammates get the toolkit by pulling rather than by repeating any
-of this. Whatever shape you picked is the shape they get.
+of this. Whichever option you picked is the one they get.
 
-Under `--all`, what you commit includes the symlinks pointing from `.claude/skills/` into
-`.agents/skills/`. Git for Windows only materializes a committed symlink when `core.symlinks=true`,
-and its installer turns that off unless the account can create symlinks. A Windows teammate then
-gets a small text file holding a path where a skill directory should be. So `.claude/skills/plan`
-looks present, contains no `SKILL.md`, and `/plan` does not exist. Nothing says so.
+With `--all`, what you commit includes the symlinks pointing from `.claude/skills/` into
+`.agents/skills/`. Git for Windows only creates a committed symlink when `core.symlinks=true`, and
+its installer turns that off unless the account can create symlinks. A Windows teammate then gets a
+small text file holding a path where a skill directory should be. `.claude/skills/plan` looks
+present but contains no `SKILL.md`, and `/plan` does not exist. There is no error.
 
-**A Mac install is therefore not the safer one.** A Mac install with `--all` is the shape most
-likely to break for somebody else. The single-agent shape commits real files, which clone
-identically on every platform, and that is why the README uses it.
+Installing from a Mac does not avoid this, because the symlinks are in the commit. The same thing
+can happen when installing on Windows itself: creating a symlink there needs Developer Mode or an
+elevated shell, so the installer may not manage it.
 
-Windows can also drop a symlink at the writing end. Creating one there needs Developer Mode or an
-elevated shell, so the installer may not manage it even on a fresh install. Same symptom, equally
-quiet.
+The single-agent option commits real files, which clone identically on every platform. That is why
+the README uses it. If real files are already committed under `.claude/skills/`, keep it that way
+and do not reinstall with `--all`.
 
-Two things follow.
-
-**Whoever installs first sets the shape for everyone.** If a Windows install landed first and
-committed real files under `.claude/skills/`, keep that shape on the Mac too rather than
-reinstalling with `--all`. Do not mix shapes in one repository.
-
-**Once it is installed, the platform stops mattering.** Casting a spell reads files. It creates no
-links and needs none, so a Windows user and a Mac user work identically from the same commit. The
-platform question belongs to installing and updating, not to using.
+This only affects installing and updating. Casting a spell only reads files, so a Windows user and a
+Mac user work identically from the same commit.
 
 ### Two smaller notes
 
-Both were observed rather than tested against a recorded CLI version, so re-check them if they
-matter to you. Either shape writes `skills-lock.json`, recording the source and a content hash for
+We have seen both of these behaviors, but have not confirmed them against a specific CLI version, so
+re-check them if they matter to you. Either option writes `skills-lock.json`, recording the source and a content hash for
 each skill; if your project already has one, the installer **merges** into it rather than replacing
 it. And `--all` overrides a preceding `--skill`, so `--skill workflow --all` installs everything.
 
@@ -129,19 +122,19 @@ The three reviewer agents install as assets of `reviewer-discipline`. Registerin
 your tool can dispatch is the one step the installer cannot do for you. The README's step 3 does it.
 
 Until you do it, `/code-review` and `/retrofit` run their three passes one after another rather than
-in parallel. Everything works either way. You are trading speed rather than capability, which is
-what makes this easy to skip forever: nothing later tells you that you did.
+in parallel. Everything works either way. The only difference is speed. Nothing warns you if you
+skipped this step.
 
-### Copying is the portable answer
+### Copy the files (works on every platform)
 
 The README copies the files on both platforms. A copy clones identically everywhere, and
 `check-install.sh` compares file contents rather than looking for a link, so a copy verifies as
 registered.
 
-**The cost of copying is that updates do not follow.** A copy in `.claude/agents/` keeps its old
-content after an update, and nothing reports that it did. `/update-toolkit` step 6 exists for this:
-it lists the registrations that no longer match the installed source and offers the refresh. Run it
-by hand if you updated some other way. The `-f` and `-Force` are what overwrite the stale copies:
+**Copies are not updated when the toolkit is.** A copy in `.claude/agents/` keeps its old content
+after an update, with no warning. `/update-toolkit` step 6 lists the copies that no longer match the
+installed source and offers to refresh them. If you updated some other way, refresh them by hand.
+The `-f` and `-Force` overwrite the old copies:
 
 ```bash
 cp -f .claude/skills/reviewer-discipline/agents/*.md .claude/agents/
@@ -155,8 +148,7 @@ Copy-Item .claude\skills\reviewer-discipline\agents\*.md .claude\agents\ -Force
 
 On macOS and Linux you can symlink them, and then updates follow with nothing to re-run. Take this
 only if you are confident nobody will clone the repository on Windows, for the reason in
-[Does it matter which machine you install from?](#does-it-matter-which-machine-you-install-from)
-above.
+[If anyone on your team uses Windows](#if-anyone-on-your-team-uses-windows) above.
 
 ```bash
 mkdir -p .claude/agents
@@ -165,7 +157,7 @@ for f in .claude/skills/reviewer-discipline/agents/*.md; do
 done
 ```
 
-`ln -s` refuses to overwrite an existing file, so this is additive in the same way the copy is.
+`ln -s` refuses to overwrite an existing file, so, like the copy, it leaves existing files alone.
 
 ### If your project already has a reviewer by one of these names
 
@@ -186,7 +178,7 @@ want it:
 
 ```bash
 curl -sO https://raw.githubusercontent.com/robot-denny/cantrip/main/scripts/check-install.sh
-bash check-install.sh          # or --verbose to list what is wired
+bash check-install.sh          # or --verbose to list what it found
 ```
 
 Cloning the repository somewhere and running `scripts/check-install.sh` from there works equally
@@ -194,22 +186,23 @@ well. Either way it inspects the project you run it in.
 
 It is a bash script, so on Windows run it from Git Bash rather than PowerShell.
 
-It reports what is wired, what is degraded but working, and what is broken, with the fix for each.
+It reports what is installed and working, what is working with reduced function, and what is broken,
+with the fix for each.
 It exits non-zero **only** when something is genuinely broken, so it is safe in a pipeline. A
 core-only install with no configuration and no linked agents is a working install, and it passes.
 
-Delete `check-install.sh` afterwards, or leave it out of the commit. It is not part of the install.
+Delete `check-install.sh` afterwards, or leave it out of the commit.
 
 ---
 
 ## If your project already has commands with these names
 
-**A skill shadows a command of the same name.** There is no namespace and no error. Install `/spec`
-on a project with an existing `.claude/commands/spec.md` and that command becomes present but
-unreachable. It is not a fallback you can still get to.
+**A skill takes the place of a command with the same name.** There is no namespace and no error.
+Install `/spec` on a project with an existing `.claude/commands/spec.md` and that command's file
+stays where it is, but you can no longer run it.
 
 This matters most on a project already running its own version of this workflow. **Install on a
-branch first.** Shadowing is then contained: switching back restores your commands intact, and you
+branch first.** The effect is then limited to that branch: switching back restores your commands intact, and you
 can compare the two side by side. Commands whose names the toolkit does not use are unaffected.
 
 **This includes two of Claude Code's own commands.** Claude Code ships a built-in `/code-review`
@@ -221,26 +214,28 @@ warning. Remove the toolkit's skill directory if you want a built-in back.
 ## Updating later
 
 Cast `/update-toolkit` rather than re-running the installer. The bare installer overwrites local
-modifications with no warning and reports success. `/update-toolkit` wraps it behind a git guard, so
-every change is reviewable and it names whichever of your tailorings were reverted.
+modifications with no warning and reports success. `/update-toolkit` requires a clean git working
+tree before it runs the installer, so every change the update makes shows up in `git diff`. It also
+names any of your local edits that were reverted.
 
-Two things to know. Re-copy the reviewer agents afterwards, as above, because copies do not follow.
-And `.agents/config/` is safe: it is your configuration rather than installed content, so nothing in
-an update reaches it. A tailoring you want to survive updates belongs there.
+Two things to know. Refresh the reviewer copies afterwards, as described in
+[Copy the files](#copy-the-files-works-on-every-platform). And `.agents/config/` is safe: it is your
+configuration rather than installed content, so nothing in an update reaches it. A local edit you
+want to keep across updates belongs there.
 
 ---
 
-## Things that go wrong quietly
+## Problems that give no error
 
-None of these announce themselves, which is the only reason they are worth a table.
+Each of these happens without an error or a warning.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| A skill directory exists but holds no `SKILL.md` | `--all` was used, and a symlink did not materialize on Windows | Reinstall with `--skill '*' --agent claude-code` |
-| A spell does nothing when you cast it | A project command of the same name is shadowing it, or the skill did not land | Run the checker |
+| A skill directory exists but holds no `SKILL.md` | `--all` was used, and a symlink was not created on Windows | Reinstall with `--skill '*' --agent claude-code` |
+| A spell does nothing when you cast it | A project command of the same name conflicts with it, or the skill was not installed | Run the checker |
 | `DISABLE_TELEMETRY=1 npx skills ...` fails on Windows | That is bash syntax | Set `$env:DISABLE_TELEMETRY = "1"` as its own statement first |
 | `/code-review` feels slow | The reviewers were never registered, so the passes run in sequence | Re-run step 3 of the README's quick start |
-| Reviewers behave like the old version after an update | The copies did not follow | Re-copy with `-f` or `-Force` |
+| Reviewers behave like the old version after an update | The copies were not updated | Re-copy with `-f` or `-Force` |
 | A teammate's plans lack backoffice guidance | The `umbraco-17` companions are enabled in user settings only | Move `enabledPlugins` into the committed `.claude/settings.json` |
-| `/update-toolkit` reverted a local edit to a skill | Expected. It reports what it reverted | Move the tailoring into `.agents/config/`, which updates cannot reach |
+| `/update-toolkit` reverted a local edit to a skill | Expected. It reports what it reverted | Move the edit into `.agents/config/`, which updates cannot reach |
 | A top-level `agent/` or a populated `skills/` folder appeared | `--all` scatters copies across every target it detects | `git clean -fd agent skills`, never `rm -rf skills/` |
