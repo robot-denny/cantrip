@@ -16,6 +16,9 @@ The per-feature mini-roadmap: shipped increments, planned increments, and parkin
 Newest planned items first. When an item ships, flip the checkbox and point it at the archived
 increment.
 
+- [ ] Parking lot: `/plan` could warn when a plan is long enough to suggest the spec holds several
+      increments. Seen once, on a fourteen-step plan on 2026-09-28; if it happens again, the place
+      is `/plan`'s Step 6 validation (no spec yet)
 - [x] 2026-09-28 — Implement-step ranges (`_work/shipped/implement-step-ranges/spec.md`)
 - [ ] Backfill the single-step behavior that predates this doc (`/feature` from-code mode, no spec)
 

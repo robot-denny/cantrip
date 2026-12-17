@@ -18,6 +18,9 @@ The per-feature mini-roadmap: shipped increments, planned increments, and parkin
 Newest planned items first. When an item ships, flip the checkbox and point it at the archived
 increment.
 
+- [ ] Open questions carried from the roadmap on 2026-12-17: whether the Status column should be two
+      columns, and what re-reads a coverage row after it is written
+      (`_work/test-coverage-followups/notes/carried-from-roadmap.md`)
 - [x] 2026-09-01 — The `/testify` spell: a coverage gap report, approval-gated test authoring against
       a capability doc, a project-wide audit that names drift in both directions, and two new coverage
       statuses (`_work/shipped/testify/spec.md`)

@@ -128,7 +128,7 @@ Default layout. Every path is a default, overridable via the `paths.md` slot abo
 
 | Path | Holds | Lifecycle |
 |---|---|---|
-| `ROADMAP.md` | Now / Next / Later / Recently shipped | Evergreen |
+| `ROADMAP.md` | Now / Next / Later. One short entry per planned item, linking to its detail. Shipped items are removed | Evergreen |
 | `_features/<area>.md` | One file per capability, named by area of the system | Evergreen |
 | `_work/<slug>/` | One directory per increment: `spec.md`, `plan.md`, `discovery.md`, `notes/`, `assets/` | Temporal |
 | `_work/shipped/<slug>/` | Archived increments, moved as a unit | Temporal, closed |

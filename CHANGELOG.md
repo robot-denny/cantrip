@@ -505,6 +505,10 @@ Consuming projects vendor a copy of this toolkit, so every entry should be reada
 
 ### Changed
 
+- **The roadmap is a short index.** The `workflow` reference now describes `ROADMAP.md` as Now, Next
+  and Later, with one short entry per planned item that links to its detail. The "Recently shipped"
+  section is gone, because git history and `_work/shipped/` already record shipped work. If your
+  project's roadmap has that section, you can delete it.
 - **`/commit-message` no longer stops when nothing is staged.** It reads unstaged changes and new
   files as well, and alongside the proposed message it lists the files it would add to the commit.
   It stages them only when you approve, naming each file by path, right before committing; if you
