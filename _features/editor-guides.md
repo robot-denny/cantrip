@@ -21,6 +21,10 @@ The per-feature mini-roadmap: shipped increments, planned increments, and parkin
 Newest planned items first. When an item ships, flip the checkbox and point it at the archived
 increment.
 
+- [ ] Open questions carried from the roadmap on 2026-12-17: accepted format versions, the audit
+      report shape, unresolved tokens, themes, the review of a client styleguide, a first-run branch
+      for `/guide`, caching the index, and a token-import rule
+      (`_work/editor-guides-followups/notes/carried-from-roadmap.md`)
 - [ ] **Expected next**: a browsable visual gallery — one human-uploaded thumbnail per component,
       shown on the index. It answers "what could I put here?", which a text index does not, and it
       is the only version of the old side-by-side component page that survives the page-weight

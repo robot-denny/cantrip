@@ -29,7 +29,7 @@ your-project/
 │           ├── code.md
 │           └── performance.md
 │
-├── ROADMAP.md                   Now / Next / Later / Recently shipped        ── evergreen
+├── ROADMAP.md                   Now / Next / Later, one short entry each     ── evergreen
 │
 ├── _features/                   ONE FILE PER CAPABILITY                     ── evergreen
 │   └── <area>.md                  Given/When/Then under `Rule:` headings, business language

@@ -63,6 +63,9 @@ be true; it does not describe one organization's way of working. Check 1b enforc
   `/setup` and `/update-toolkit` are configuration and maintenance, and count separately.
 - Record shaping decisions as ADRs in [adr/](adr/); log user-visible changes in
   [CHANGELOG.md](CHANGELOG.md).
+- **Keep [ROADMAP.md](ROADMAP.md) an index.** One entry is a title, one sentence, and a link to its
+  detail. The detail goes in `_work/<slug>/`, or in the Increments section of a feature doc when it
+  concerns one feature. Delete an entry when it ships; the changelog and `_work/shipped/` record it.
 - **Contract checks cannot be fixture-tested, so verify a new one by hand and record it.**
   `scripts/check-contract.sh` does `cd "$(dirname "$0")/.."` on startup, so a subject run inside a
   `tests/` case directory re-scans the real repo instead of the fixture. Plant the defect the check

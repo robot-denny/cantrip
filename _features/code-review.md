@@ -25,6 +25,9 @@ The per-feature mini-roadmap: shipped increments, planned increments, and parkin
 Newest planned items first. When an item ships, flip the checkbox and point it at the archived
 increment.
 
+- [ ] Open questions carried from the roadmap on 2026-12-17: whether the quality reviewer always reads
+      the security reference, two OWASP rules that need a planted diff each, and what a revision bump
+      to the OWASP table must check by hand (`_work/code-review-followups/notes/carried-from-roadmap.md`)
 - [x] 2026-09-08 — Security checked against a named standard: a finding carries its OWASP category, a
       clean review names the areas it swept, and a change with nothing to check claims nothing
       (`_work/shipped/owasp-security-review-rules/spec.md`)
