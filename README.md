@@ -3,28 +3,26 @@
 An agentic spellbook for cross-functional teams.
 
 A *cantrip* is a minor spell cast at will, without preparation — and a Scots word for a small charm.
-That's the invocation model here.
 
-Cantrip packages a **spec → plan → implement → review** workflow as portable skills, so the same
-toolkit can be installed into many projects instead of hand-ported between them. The workflow specifies no language or framework, so it works on any stack, on a new project or an existing one.
+Cantrip packages a workflow as portable skills. It's a
+toolkit that can be installed into any type of project. The workflow specifies no language or framework, so it works on any stack, on a new project or an existing one. Once installed, there are places to save and customize your project-specific details, so that Cantrip is able to adapt to how you want to work.
 
 ---
 
 ## The components
 
 **A flexible spellbook, not a rigid ritual.** Weave a curated selection of slash commands into your
-workflow. There's a natural, guided sequence you can follow to explore, plan, build, and document. Spells
+workflow. The ones that you should remember and use are referred to as spells. There's a natural, guided sequence you can follow to explore, plan, build, and document. Spells
 suggest the next one in the flow but never cast automatically, so you can enter anywhere, stop
 anywhere, and use one piece without requiring the rest.
 
 **Living feature documentation, not rotting specs.** Most agent workflows aim at writing code
-faster, and leave behind a dragon's hoard of up-front specification that quickly becomes outdated and is worth little after the work ships. This one separates the evergreen, living
+faster, and leave behind a hoard of up-front specification that quickly becomes outdated and is worth little after the work ships. This one separates the evergreen, living
 documentation of *what the system does* — which stays true — from *what we are changing* — which is
 temporal, and mainly useful at the time of implementation. See
 [The artifacts](docs/concepts.md#the-artifacts-and-why-there-are-two-kinds).
 
-**Review with guardrails.** There are three reviewers, limited to the diff in
-front of them. They put findings on one shared severity scale, with a referenced file and line as evidence. It's a means to continually improve
+**Review with guardrails.** There are three built-in reviewers. They only review the code that has changed (the diff). They put findings on one shared severity scale, with a referenced file and line as evidence. It's a means to continually improve
 code quality, performance, and accessibility. See [Code review](docs/concepts.md#code-review-and-its-guardrails).
 
 ```
@@ -36,14 +34,21 @@ explore → spec → plan → implement-step → feature → code-review → com
 ---
 
 ## Quick start (Claude Code)
+The quick start assumes you are using Claude Code, and is the most straightforward way to use Cantrip. If you use a different AI tool, such as Cursor, Codex or Copilot, see [installing.md](docs/installing.md#choose-your-install-shape).
 
-Run one of the following code blocks from your project root, then cast `/setup` in Claude Code. It takes about five minutes.
+1. Branch
+2. Run the installer
+3. Cast `/setup`
 
-**Branch first.** It's recommended to set up on a branch. If your project already has a command with the same name as one of these skills, the skill quietly replaces it, with no warning. On a branch, switching back restores your commands.
+All three steps take about five minutes.
+
+**Branch first.** It's recommended to set up on a branch. If your project already has a command with the same name as one of these skills, the skill takes its place and your command can no longer be run. A previous version of a skill is overwritten. Neither gives a warning. On a branch, switching back restores your commands.
 
 ```
 git checkout -b cantrip-install
 ```
+
+Next, run one of the following code blocks from your project root.
 
 Both code blocks below install the same thing. The only difference is how the shell sets a variable and
 copies files, so pick the one for your OS and **copy the whole block** rather than one line at a time.
@@ -51,16 +56,16 @@ copies files, so pick the one for your OS and **copy the whole block** rather th
 ### macOS or Linux
 
 ```bash
-# Stop the installer uploading your skill files. Set it once; it holds for this terminal session.
+# Stop the installer uploading your skill files. Set it once; it will continue to work for the duration of the terminal session.
 export DISABLE_TELEMETRY=1
 
-# 1. The core workflow. Works on any project and assumes no stack.
+# 1. The core toolkit. Works on any project and assumes no stack.
 npx skills add robot-denny/cantrip/skills/core --skill '*' --agent claude-code -y
 
-# 2. A stack pack, only if one fits. See the table below, and run one line per pack.
+# 2. A stack pack, only if one fits. Packs extend the core toolkit with skills for a specific technology. See the table below, and run one line per pack.
 npx skills add robot-denny/cantrip/skills/umbraco-17 --skill '*' --agent claude-code -y
 
-# 3. Register the three reviewers so /code-review runs them at once.
+# 3. Register the three reviewers so /code-review runs them in parallel (as opposed to sequentially).
 mkdir -p .claude/agents
 cp -n .claude/skills/reviewer-discipline/agents/*.md .claude/agents/
 ```
@@ -68,23 +73,21 @@ cp -n .claude/skills/reviewer-discipline/agents/*.md .claude/agents/
 ### Windows, in PowerShell
 
 ```powershell
-# Stop the installer uploading your skill files. Set it once; it holds for this PowerShell session.
+# Stop the installer uploading your skill files. Set it once; it will continue to work for the duration of the PowerShell session.
 $env:DISABLE_TELEMETRY = "1"
 
-# 1. The core workflow. Works on any project and assumes no stack.
+# 1. The core toolkit. Works on any project and assumes no stack.
 npx skills add robot-denny/cantrip/skills/core --skill '*' --agent claude-code -y
 
-# 2. A stack pack, only if one fits. See the table below, and run one line per pack.
+# 2. A stack pack, only if one fits. Packs extend the core toolkit with skills for a specific technology. See the table below, and run one line per pack.
 npx skills add robot-denny/cantrip/skills/umbraco-17 --skill '*' --agent claude-code -y
 
-# 3. Register the three reviewers so /code-review runs them at once.
+# 3. Register the three reviewers so /code-review runs them in parallel (as opposed to sequentially).
 New-Item -ItemType Directory -Force .claude\agents
 Get-ChildItem .claude\skills\reviewer-discipline\agents\*.md |
   Where-Object { -not (Test-Path ".claude\agents\$($_.Name)") } |
   Copy-Item -Destination .claude\agents\
 ```
-
-Then cast `/setup` in Claude Code, and `/spec` on your next piece of work.
 
 ### Which packs to add
 
@@ -101,31 +104,15 @@ and run that line once per pack.
 A pack you install but never use still costs a little context, so skip the ones that do not apply.
 [What a reference costs](#packs--optional-add-on-references) has the numbers.
 
-### Notes on the Install Commands
+### Setup
 
-**What `DISABLE_TELEMETRY` does.** Keeps your project-specific details private when installing or updating. The `npx skills` installer uploads the contents of your skill files by
-default. Setting the variable turns that off, which matters on client work, internal architecture,
-or unreleased plans. Set it once, before the first `npx skills` command, and every install in that
-window is covered. You do not repeat it per command. A new terminal window needs it again.
+Then cast `/setup` in Claude Code. Setup configures the toolkit for your project. It reads what it can from your repo, and writes the results into the `.agents/config/` folder: three files and a `reviewer-rules/` folder holding your paths, your existing commands, and your team's coding standards.
 
-**Why not `--all`.** `--all` serves several agent tools from one shared directory and wires them
-together with symlinks. It is worth having only if you use more than Claude Code, and on Windows there's a chance the symlinks will not work properly. The shape above writes real files to `.claude/` and nothing else, which is
-best if you have people on your team using different platforms or operating systems.
-[Choose your install shape](docs/installing.md#choose-your-install-shape) has the comparison.
+These files are yours to own and edit. They are committed, so what you fill in applies for your teammates too. You can re-run `/setup` or customize the config files at any time. [What you own](docs/concepts.md#what-you-own) explains what goes in each file.
 
-**Why the reviewers are copied rather than linked.** A copy works on every platform and survives a
-clone on Windows. The cost is that copies do not follow `/update-toolkit`, so that spell checks them and
-offers a refresh. Both forms above leave an existing agent of the same name alone, so a reviewer
-your project already tailored is safe.
+Nothing is required to configure. A fresh install works before `/setup` runs.
 
-`/setup` analyzes your codebase and writes what it learns into **`.agents/config/`**, three files and
-a `reviewer-rules/` folder holding your paths, your existing commands, and your team's coding standards. This directory and its content should be tailored to your specific project details and preferences. It's meant for you to own and edit, and it is committed, so filling a slot answers it for your teammates too.
-[What you own](docs/concepts.md#what-you-own) explains what goes in each file.
-
-**Nothing is required to configure.** A fresh install works before `/setup` runs. 
-
-Verifying the install, name collisions, the other install shape, and what to do when something looks
-wrong are in [Installing in detail](docs/installing.md). Skip them until you need them.
+For verifying the install, name collisions with commands you already have, and other install options, see [Installing in detail](docs/installing.md).
 
 ---
 
@@ -146,27 +133,26 @@ them by name.
 | [/commit-message](skills/core/spellbook/commit-message/SKILL.md) | Proposes a message that explains *why*, following your project's own convention. |
 | [/retrofit](skills/core/spellbook/retrofit/SKILL.md) | The easy button for a change that skipped the flow — reconciles intent against the diff, then proposes the missing tests and docs. |
 
-**Nine workflow spells, and the count is meant to stay small.** A spellbook you can hold in your
-head is worth more than one that covers every case, so ten is the working ceiling; past that, the
-answer is to merge two stages or add a router rather than keep appending. Two more spells sit
-outside the chain, because they are not stages of doing work:
+**Nine workflow spells, by design.** We've deliberately limited the number of spells to cover the main areas of a typical workflow, rather than create spells for every possible use case. By limiting the number, the intent is to make them more memorable, so you can cast them as needed while you work. There are 9 in place now, with a total of 10 spell slots — so room for 1 more in the core toolkit. 
+
+Stack packs can add more spells. The two spells below are also outside the normal workflow, and are only used to manage Cantrip.
 
 | Spell | What it does |
 |---|---|
-| [/setup](skills/core/spellbook/setup/SKILL.md) | Configures the toolkit for a project. Run once after installing. |
+| [/setup](skills/core/spellbook/setup/SKILL.md) | Configures the toolkit for a project. Run after installing, and again after adding a stack pack. |
 | [/update-toolkit](skills/core/spellbook/update-toolkit/SKILL.md) | Updates the installed toolkit behind a git guard, because the bare installer silently overwrites local modifications. |
 
 **Spells chain by suggestion, never invocation.** Every workflow spell ends with a `Next:` line; none of them
-calls another. That is what keeps this a toolbox rather than a funnel.
+calls another. This is what keeps this a toolbox rather than a funnel.
 
 ---
 
 ## The references
 
-Nouns are references. **You don't need to invoke them** — the model reaches for one when its description
-matches the work in front of it. They are where the toolkit's opinions live.
+There are plenty of other skills in the toolkit, but they are set up to be references for your AI model. The key here is that **you don't need to invoke them** — the model reaches for one when its description
+matches the work in front of it. Reference skills can be told apart from spell skills by their naming convention. The name is typically a noun describing the knowledge they contain.
 
-### Core — installed with the workflow
+### Core reference skills — installed with the workflow
 
 | Reference | What it knows |
 |---|---|
@@ -186,14 +172,11 @@ you already have.
 
 ### Packs — optional add-on references
 
-Packs layer in references for one tech stack, so the model follows that platform's established
-practices instead of averaging across everything it has read. The packs today cover Umbraco,
-Optimizely and .NET because that is where the toolkit was built — nothing in core assumes them, and a pack for
-any other stack drops in the same way.
+Packs extend core and layer in references for a particular tech stack, so the model follows that platform's established
+practices instead of averaging across everything it has read, or getting confused across versions. The packs today emerged from our own use, and cover Umbraco,
+Optimizely and .NET. 
 
-**Four packs, cut on three different axes.** `umbraco-17` and `optimizely-12` are pinned to a CMS major, `umbraco-cloud`
-to a product that spans majors, `dotnet` to a language that only ever adds. Which axis a pack is cut
-on is what decides whether its name carries a version — see
+To learn more about stack packs, see
 [ADR 0015](adr/0015-what-a-stack-pack-is-and-what-it-owes.md).
 
 ### `umbraco-17` pack
@@ -273,19 +256,17 @@ is in **[docs/layout.md](docs/layout.md)**.
 
 ## Installing in detail
 
-[Quick start](#quick-start) covers a first install on a project. **[docs/installing.md](docs/installing.md)**
-covers the rest: verifying what landed, the second install shape and when it is worth it, name
-collisions with commands you already have, updating later, and the failures that give you no signal.
+[Quick start](#quick-start-claude-code) covers a first install on a project. **[docs/installing.md](docs/installing.md)**
+covers the rest: verifying what landed, installation options, installing for other AI tools, name
+collisions with commands you already have, and making future updates.
 
 ---
 
 ## Recommended companions for the `umbraco-17` pack
-Called out here rather than in [docs/installing.md](docs/installing.md) because it is a decision to make
-*before* installing, not during.
 
 The pack **routes** backoffice-extension and testing work to two external skill sets rather than
-duplicating what they already document. They are **recommended, not required** — the pack works without
-them and says so in a plan's Key Decisions, but its extension and test guidance is thinner.
+duplicating what they already cover. They are **recommended, not required** — the pack works without
+them, but is improved if you connect them.
 
 | Skill set | What the pack routes to it |
 |---|---|
@@ -304,7 +285,7 @@ Both come from one Claude Code plugin marketplace, `umbraco/Umbraco-CMS-Backoffi
 
 **Enable them in the project's `.claude/settings.json`, not only in your user settings.** Both work for
 you; only the committed one works for your teammates. A user-level enablement is the classic
-works-on-my-machine gap — your plans get the extension guidance and theirs quietly do not. `/setup`
+works-on-my-machine gap — your plans get the extension guidance and theirs do not. `/setup`
 reports which are enabled and where from.
 
 **Not using Claude Code?** The same two skill sets install through the Skills CLI instead, with a

@@ -1,7 +1,7 @@
 # Installing in detail
 
-[README.md](../README.md#quick-start) has the install itself, for macOS, Linux and Windows. This
-page is everything around it: how to turn telemetry off in your shell, the second install shape and
+[README.md](../README.md#quick-start-claude-code) has the install itself, for macOS, Linux and Windows. This
+page covers everything in more detail: how to turn telemetry off in your shell, the second install shape and
 when it earns its keep, checking what landed, name collisions with commands you already run,
 updating later, and the handful of failures that give you no signal at all.
 
